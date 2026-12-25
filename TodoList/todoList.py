@@ -37,7 +37,10 @@ class Menu(Frame):
             for widget in root.winfo_children():
                             widget.destroy()
             ListTaskPage(self.parent)
-
+        elif action == "Quitter":
+            print("Left the program!")
+            root.destroy()
+    
 #Add task Page
 class AddTaskPage(Frame):
     def __init__(self, parent, *args, **kwargs):
@@ -85,9 +88,9 @@ class ListTaskPage(Frame):
         self.row =0
         self.menubtn = Button(self,text="Menu",font = ("Helvetica",24), bg= "green yellow", command= self.returnMenu )
         for tasks_index in range(len(task_list)):
-            self.task= Label(self,text = task_list[tasks_index],font=("Helvetica",18), fg = "black")
+            self.task= Label(self,text = task_list[tasks_index],font=("Helvetica",18), fg = "white")
             self.task.grid(row=self.row,column=0)
-            self.updatebtn = Button(self,text= "Update", font = ("Helvetica",24), bg= "green yellow", command= lambda i=tasks_index : self.update(task_list[i]))
+            self.updatebtn = Button(self,text= "Update", font = ("Helvetica",24), bg= "green yellow", command= lambda i=tasks_index : self.update(task_list[i]),)
             self.updatebtn.grid(row=self.row,column=1)
             self.deletebtn = Button(self,text= "Delete", font = ("Helvetica",24), bg= "green yellow", command= lambda i=tasks_index : self.delete(task_list[i]))
             self.deletebtn.grid(row=self.row,column=2)
